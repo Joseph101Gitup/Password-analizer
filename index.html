@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entropy - Password Security Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="gradient-text">Entropy</span> Analyzer</h1>
+            <p class="subtitle">Understand the math behind your security</p>
+        </header>
+
+        <main>
+            <section class="input-card">
+                <div class="input-group">
+                    <label for="password-input">Test your password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password-input" placeholder="Enter a password..." autocomplete="off">
+                        <button id="toggle-password" type="button" aria-label="Toggle visibility">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="label">Entropy</span>
+                        <div class="value" id="entropy-value">0 <small>bits</small></div>
+                        <div class="progress-container">
+                            <div id="entropy-progress" class="progress-bar"></div>
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Pool Size</span>
+                        <div class="value" id="pool-value">0 <small>chars</small></div>
+                        <div id="pool-chips" class="chips-container">
+                            <!-- Chips like "abc", "ABC", "123" added via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-grid">
+                <div class="card crack-time-card">
+                    <h3>Estimated Time to Crack</h3>
+                    <div class="crack-times">
+                        <div class="crack-item">
+                            <span class="hardware">Consumer PC <small>(10M h/s)</small></span>
+                            <span class="time" id="time-pc">Instant</span>
+                        </div>
+                        <div class="crack-item">
+                            <span class="hardware">RTX 4090 Rig <small>(100B h/s)</small></span>
+                            <span class="time" id="time-gpu">Instant</span>
+                        </div>
+                        <div class="crack-item">
+                            <span class="hardware">Supercomputer <small>(10T h/s)</small></span>
+                            <span class="time" id="time-super">Instant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card math-card">
+                    <h3>The Mathematics</h3>
+                    <div class="formula">
+                        <code>H = L × log<sub>2</sub>(N)</code>
+                    </div>
+                    <ul class="math-explanation">
+                        <li><strong>H:</strong> Information Entropy (bits)</li>
+                        <li><strong>L:</strong> Password Length</li>
+                        <li><strong>N:</strong> Possible character pool size</li>
+                    </ul>
+                    <p class="educational-note">
+                        Doubling the <strong>length</strong> is exponentially more effective than increasing character complexity.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Cybersecurity Education Project</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
